@@ -26,6 +26,7 @@ library(tidyr)
 library(ggplot2)
 library(ggpubr)
 library(ggeffects)
+<<<<<<< HEAD
 install.packages("rcompanion")
 install.packages("DescTools")
 install.packages("gld")
@@ -43,6 +44,11 @@ install.packages(c("Rcpp", "BH"))
 Sys.setenv(MAKEFLAGS = "-j1")
 install.packages("DescTools")
 update.packages(checkBuilt = TRUE, ask = FALSE)
+=======
+library(rcompanion)
+install.packages("rcompanion")
+install.packages("ggeffects")
+>>>>>>> a8c11a9cd134182bce236bd6312b30e7f7e10ecd
 #ajeitando os dados
 dados <- read.csv("IC/Experimental - experimental.csv", na.strings = c("NA", "N/A", "", " "))
 colSums((is.na(dados)))
@@ -56,11 +62,13 @@ dadosc <- dadosc %>%
 
          dados<- dados %>%
            mutate(across(c(rum,rdois,rtres), as.numeric))
+#____________
 #quiquadrado         
-         
+#____________         
 tabela1 <- table(dadosc$temp, dadosc$rum)
 addmargins(tabela1)
 round(prop.table(tabela1, margin = 1), 3)
+<<<<<<< HEAD
 teste1 <- chisq.test(tabela1,correct=F)
 teste1         
 sum(teste1$expected < 5) / length(teste1$expected)  # proporção de células < 5
@@ -87,6 +95,136 @@ resultado <- do.call(rbind, lapply(pares, function(p) {
 
 resultado$p_ajust <- p.adjust(resultado$p, method = "bonferroni")
 resultado
+=======
+
+tabela1
+# observed values are too litle 
+teste1 <- fisher.test(tabela1)
+teste1
+teste1$stdres
+
+cramerV(tabela1,type="norm")
+# install.packages("rcompanion")
+library(rcompanion)
+teste1$stdres
+
+# Comparações par a par entre as linhas (regiões), com correção de Bonferroni
+posthoc <- pairwiseNominalIndependence(
+  tabela1,
+  fisher = TRUE,
+  gtest  = FALSE,
+  chisq  = FALSE,
+  method = "bonferroni"
+)
+posthoc         
+
+ 
+library(ggplot2)
+
+df_plot <- as.data.frame(tabela1)
+head(df_plot)
+
+
+ggplot(df_plot, aes(Var1, Freq, fill = Var2)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = Freq), position = position_dodge(0.9), vjust = -0.3) +
+  theme_minimal()+
+  labs(x= "Temperatura",y="Frequencia do comportamento",title = "Frequência dos comportamentos em temperaturas diferentes")
+
+
+# Gráfico de barras empilhadas em proporção
+barplot(
+  t(prop.table(tabela1, margin = 1)),
+  beside = FALSE,
+  legend.text = TRUE,
+  main = "Satisfação por região",
+  ylab = "Proporção"
+)
+
+# Mosaic plot com resíduos coloridos
+
+plot(tabela1)
+
+#Repetição 3
+tabela3 <- table(dadosc$temp, dadosc$rtres)
+addmargins(tabela3)
+round(prop.table(tabela3, margin = 1), 3)
+
+tabela3
+# observed values are too litle 
+teste3 <- fisher.test(tabela3)
+teste3
+teste3$stdres
+
+cramerV(tabela3,type="norm")
+# install.packages("rcompanion")
+library(rcompanion)
+teste1$stdres
+
+# Comparações par a par entre as linhas (regiões), com correção de Bonferroni
+posthoc <- pairwiseNominalIndependence(
+  tabela3,
+  fisher = TRUE,
+  gtest  = FALSE,
+  chisq  = FALSE,
+  method = "bonferroni"
+)
+posthoc         
+
+
+library(ggplot2)
+
+df_plot3 <- as.data.frame(tabela3)
+head(df_plot3)
+
+
+ggplot(df_plot3, aes(Var1, Freq, fill = Var2)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = Freq), position = position_dodge(0.9), vjust = -0.3) +
+  theme_minimal()+
+  labs(x= "Temperatura",y="Frequencia do comportamento",title = "Frequência dos comportamentos em temperaturas diferentes(repetição 3)")
+
+#Repetição 2
+tabela2 <- table(dadosc$temp, dadosc$rdois)
+addmargins(tabela2)
+round(prop.table(tabela2, margin = 1), 3)
+
+tabela2
+# observed values are too litle 
+teste2 <- fisher.test(tabela2)
+teste2
+teste3$stdres
+
+cramerV(tabela2,type="norm")
+# install.packages("rcompanion")
+library(rcompanion)
+teste1$stdres
+
+# Comparações par a par entre as linhas (regiões), com correção de Bonferroni
+posthoc <- pairwiseNominalIndependence(
+  tabela2,
+  fisher = TRUE,
+  gtest  = FALSE,
+  chisq  = FALSE,
+  method = "bonferroni"
+)
+posthoc         
+
+
+library(ggplot2)
+
+df_plot2 <- as.data.frame(tabela2)
+head(df_plot2)
+
+
+ggplot(df_plot2, aes(Var1, Freq, fill = Var2)) +
+  geom_col(position = "dodge") +
+  geom_text(aes(label = Freq), position = position_dodge(0.9), vjust = -0.3) +
+  theme_minimal()+
+  labs(x= "Temperatura",y="Frequencia do comportamento",title = "Frequência dos comportamentos em temperaturas diferentes(repetição 2)")
+
+
+>>>>>>> a8c11a9cd134182bce236bd6312b30e7f7e10ecd
          
 #glm
 #mrum
