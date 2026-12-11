@@ -297,7 +297,9 @@ summary(avgmix6)
 
 ggplot(dados, aes(x=Dias.Coleta.,y=Dist.Intertegula, colour = Ambiente,size = pupas))+
          geom_jitter()+
-  facet_wrap(~Ambiente)
+  facet_wrap(~Ambiente)+
+  scale_colour_ghibli_d("PonyoMedium",direction = 1)
+
 
 ggplot(dados, aes(x=Dias.Coleta.,y=Dist.Intertegula, colour = Local,size = pupas))+
   geom_jitter()+

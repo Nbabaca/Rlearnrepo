@@ -26,12 +26,13 @@ library(tidyr)
 library(ggplot2)
 library(ggpubr)
 library(ggeffects)
-<<<<<<< HEAD
 install.packages("rcompanion")
 install.packages("DescTools")
 install.packages("gld")
 library(rcompanion)
-install.packages("lsr")
+install.packages("ghibli")
+library(ghibli)
+
 library(lsr)
 install.packages("chisq.posthoc.test")
 library(chisq.posthoc.test)
@@ -177,12 +178,14 @@ library(ggplot2)
 df_plot3 <- as.data.frame(tabela3)
 head(df_plot3)
 
-
-ggplot(df_plot3, aes(Var1, Freq, fill = Var2)) +
+library(ghibli)
+ggplot(df_plot3, aes(Var1, Freq, fill= Var2)) +
   geom_col(position = "dodge") +
   geom_text(aes(label = Freq), position = position_dodge(0.9), vjust = -0.3) +
   theme_minimal()+
-  labs(x= "Temperatura",y="Frequencia do comportamento",title = "Frequência dos comportamentos em temperaturas diferentes(repetição 3)")
+  labs(x= "Temperatura",y="Frequencia do comportamento",
+       title = "Frequência dos comportamentos em temperaturas diferentes(repetição 3)")+
+  scale_colour_ghibli_d("KikiMedium", direction = -1)
 
 #Repetição 2
 tabela2 <- table(dadosc$temp, dadosc$rdois)
